@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visualizador de Consumo Energético</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Consumo Energético por Sector</h1>
+    <p class="lead">Explora cómo se distribuye el consumo energético por sector y por año.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="controls-title" class="controls">
+      <h2 id="controls-title">Controles</h2>
+
+      <label for="year-select">Año:</label>
+      <select id="year-select" aria-label="Seleccionar año"></select>
+
+      <label for="chart-type">Tipo de gráfico:</label>
+      <select id="chart-type" aria-label="Seleccionar tipo de gráfico">
+        <option value="bar">Barras</option>
+        <option value="pie">Torta</option>
+        <option value="line">Línea</option>
+      </select>
+
+      <button id="download-csv" aria-label="Descargar datos en CSV">Descargar CSV</button>
+    </section>
+
+    <section aria-labelledby="chart-title" class="visualization">
+      <h2 id="chart-title">Visualización</h2>
+      <div class="chart-card" role="region" aria-describedby="chart-desc">
+        <p id="chart-desc" class="sr-only">Gráfico interactivo que muestra consumo por sector.</p>
+        <canvas id="energyChart" width="800" height="450"></canvas>
+      </div>
+
+      <aside class="legend" id="interactive-legend" aria-label="Leyenda interactiva">
+        <h3>Leyenda (clic para resaltar)</h3>
+        <ul id="legend-list"></ul>
+      </aside>
+    </section>
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title">Detalles</h2>
+      <div id="details" tabindex="0" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto de ejemplo — Módulo 5: Desarrollo Web Completo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
